@@ -26,7 +26,7 @@ export class GeotiffViewer implements AfterViewInit, OnDestroy {
   async ngAfterViewInit() {
     try {
       const raster = new GeoTIFFSource({
-        sources: [{ url: 'assets/getotiff/depth_max_29112026_03.Terrain.final_dem_01_copy.tif' }],
+        sources: [{ url: 'assets/geotiff/depth_max_29112026_03.Terrain.final_dem_01_copy.tif' }],
         normalize: false,
       });
 

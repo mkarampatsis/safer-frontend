@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  OnDestroy,
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { VtkViewerService } from 'src/app/shared/services/vtk-viewer.service';
 import { FieldInfo, PickedPoint } from 'src/app/shared/interfaces/vtk-dataset.interface';
@@ -13,7 +21,7 @@ import '@kitware/vtk.js/Rendering/Profiles/Geometry';
   styleUrl: './reef-viewer.css',
   templateUrl: './reef-viewer.html',
 })
-export class ReefViewer implements AfterViewInit {
+export class ReefViewer implements AfterViewInit, OnDestroy {
   @ViewChild('viewer')
   viewer!: ElementRef<HTMLDivElement>;
 
@@ -62,6 +70,11 @@ export class ReefViewer implements AfterViewInit {
   // for vlialization picker
   readonly pickedPoint = signal<PickedPoint | null>(null);
 
+  // For resize viewer beacause of ngNavTab
+  private resizeObserver?: ResizeObserver;
+  private lastWidth = 0;
+  private lastHeight = 0;
+
   async ngAfterViewInit(): Promise<void> {
     this.vtkViewer.initialize(this.viewer.nativeElement);
 
@@ -70,11 +83,12 @@ export class ReefViewer implements AfterViewInit {
       const point = this.vtkViewer.pickPoint(event.offsetX, event.offsetY);
 
       if (point) {
-        console.log("Picked Point", point);
+        console.log('Picked Point', point);
         this.pickedPoint.set(point);
+        this.vtkViewer.showSelectedPoint(point.coordinates);
       }
     });
-    
+
     await this.vtkViewer.loadVtp(`${this.modelUri}/models/REEF3D-NHFLOW-FSF-00002475-000001.vtp`);
 
     this.dataset.set(this.vtkViewer.getDatasetInfo());
@@ -86,6 +100,32 @@ export class ReefViewer implements AfterViewInit {
     if (fields.length > 0) {
       this.selectField(fields[0]);
     }
+
+    // For resize viewer beacause of ngNavTab
+    this.resizeObserver = new ResizeObserver(() => {
+
+      // this.vtkViewer.resize(this.viewer.nativeElement);
+      const rect = this.viewer.nativeElement.getBoundingClientRect();
+      const width = Math.floor(rect.width);
+      const height = Math.floor(rect.height);
+
+      if (width === this.lastWidth && height === this.lastHeight) {
+        return;
+      }
+
+      this.lastWidth = width;
+      this.lastHeight = height;
+
+      requestAnimationFrame(() => {
+        this.vtkViewer.resize(this.viewer.nativeElement);
+      });
+    });
+
+    this.resizeObserver.observe(this.viewer.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
   }
 
   selectField(field: string): void {

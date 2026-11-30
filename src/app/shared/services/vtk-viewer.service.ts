@@ -12,6 +12,7 @@ import vtkXMLPolyDataReader from '@kitware/vtk.js/IO/XML/XMLPolyDataReader';
 import vtkColorTransferFunction from '@kitware/vtk.js/Rendering/Core/ColorTransferFunction';
 import vtkPointPicker from '@kitware/vtk.js/Rendering/Core/PointPicker';
 import vtkPolyData from '@kitware/vtk.js/Common/DataModel/PolyData';
+import vtkSphereSource from '@kitware/vtk.js/Filters/Sources/SphereSource';
 
 @Service()
 export class VtkViewerService {
@@ -19,9 +20,13 @@ export class VtkViewerService {
   private renderer!: vtkRenderer;
   private actor!: vtkActor;
   private mapper!: vtkMapper;
+
+  private openGLRenderWindow!: vtkOpenGLRenderWindow;
+
   private lookupTable = vtkColorTransferFunction.newInstance();
   private picker = vtkPointPicker.newInstance();
   private currentPolyData: vtkPolyData | null = null;
+  private selectedPointActor: vtkActor | null = null;
 
   initialize(container: HTMLElement): void {
     this.renderWindow = vtkRenderWindow.newInstance();
@@ -32,19 +37,22 @@ export class VtkViewerService {
 
     this.renderWindow.addRenderer(this.renderer);
 
-    const openGLWindow = vtkOpenGLRenderWindow.newInstance();
+    // const openGLWindow = vtkOpenGLRenderWindow.newInstance();
+    // this.renderWindow.addView(openGLWindow);
+    // openGLWindow.setContainer(container);
+    // const rect = container.getBoundingClientRect();
+    // openGLWindow.setSize(rect.width, rect.height);
 
-    this.renderWindow.addView(openGLWindow);
-
-    openGLWindow.setContainer(container);
-
+    this.openGLRenderWindow = vtkOpenGLRenderWindow.newInstance();
+    this.renderWindow.addView(this.openGLRenderWindow);
+    this.openGLRenderWindow.setContainer(container);
     const rect = container.getBoundingClientRect();
 
-    openGLWindow.setSize(rect.width, rect.height);
-
+    this.openGLRenderWindow.setSize(Math.floor(rect.width), Math.floor(rect.height));
     const interactor = vtkRenderWindowInteractor.newInstance();
 
-    interactor.setView(openGLWindow);
+    // interactor.setView(openGLWindow);
+    interactor.setView(this.openGLRenderWindow);
 
     interactor.initialize();
 
@@ -310,5 +318,44 @@ export class VtkViewerService {
     }
 
     return { pointId, coordinates, values };
+  }
+
+  showSelectedPoint(coordinates: [number, number, number]): void {
+    if (this.selectedPointActor) {
+      this.renderer.removeActor(this.selectedPointActor);
+    }
+
+    const sphere = vtkSphereSource.newInstance({
+      radius: 5,
+    });
+
+    sphere.setCenter(coordinates[0], coordinates[1], coordinates[2]);
+
+    const mapper = vtkMapper.newInstance();
+
+    mapper.setInputConnection(sphere.getOutputPort());
+
+    const actor = vtkActor.newInstance();
+
+    actor.setMapper(mapper);
+
+    actor.getProperty().setColor(1, 0, 0);
+
+    this.renderer.addActor(actor);
+
+    this.selectedPointActor = actor;
+
+    this.renderWindow.render();
+  }
+
+  resize(container: HTMLElement): void {
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      return;
+    }
+
+    this.openGLRenderWindow.setSize(Math.floor(rect.width), Math.floor(rect.height));
+
+    this.renderWindow.render();
   }
 }

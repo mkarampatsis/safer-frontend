@@ -6,6 +6,7 @@ import { Module3 } from './components/module3/module3';
 import { Module4 } from './components/module4/module4';
 import { RiskPredictionTool } from './components/risk-prediction-tool/risk-prediction-tool';
 import { ReefViewer } from './shared/components/reef-viewer/reef-viewer';
+import { Login } from './components/login/login';
 
 export const routes: Routes = [
   { path: 'module1', component: Module1 },
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'module3', component: Module3 },
   { path: 'module4', component: Module4 },
   { path: 'landing', component: Landing },
+  { path: 'login', component:Login},
   { path: 'risk-prediction-tool', component: RiskPredictionTool},
   { path: '', redirectTo: '/landing', pathMatch: 'full' },
 ];

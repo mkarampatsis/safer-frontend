@@ -1,3 +1,4 @@
 export const environment = {
-  modelUri : "/assets"
+  modelUri : "/assets",
+  apiURL: 'http://localhost:4000',
 };

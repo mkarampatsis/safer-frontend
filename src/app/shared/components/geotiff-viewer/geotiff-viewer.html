@@ -1,0 +1,16 @@
+<section class="map-shell">
+      <div #mapHost class="map"></div>
+
+      @if (loading()) {
+        <div class="status">Loading raster…</div>
+      }
+      @if (error()) {
+        <div class="status error">{{ error() }}</div>
+      }
+
+      <aside class="map-info">
+        <strong>HEC‑RAS result</strong>
+        <div>Layer: Flood depth</div>
+        <div>CRS / extent / resolution: read from GeoTIFF metadata</div>
+      </aside>
+    </section>

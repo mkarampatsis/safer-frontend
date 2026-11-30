@@ -1,0 +1,9 @@
+ .map-shell { position: relative; height: 70vh; min-height: 420px; }
+    .map { width: 100%; height: 100%; }
+    .status, .map-info {
+      position: absolute; z-index: 1; top: 12px; padding: 10px;
+      background: white; border-radius: 4px;
+    }
+    .status { left: 12px; }
+    .error { color: #a00; }
+    .map-info { right: 12px; line-height: 1.5; }

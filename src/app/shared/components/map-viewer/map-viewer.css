@@ -1,0 +1,11 @@
+@import "leaflet/dist/leaflet.css";
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.map {
+  width: 100%;
+  height: 400px;
+}

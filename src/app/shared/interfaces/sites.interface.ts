@@ -13,3 +13,19 @@ export interface SelectedSite {
   location: string;
   area: string;
 }
+
+export interface ICountry {
+  country: string
+  locations: IArea[]
+}
+
+export interface IArea {
+  location: string
+  areas: string[]
+}
+
+export interface ISite {
+  country: string;
+  location: string;
+  area: string;
+}

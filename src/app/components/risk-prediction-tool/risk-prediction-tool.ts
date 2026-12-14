@@ -13,9 +13,7 @@ import {SidebarService} from 'src/app/shared/services/sidebar.service';
 import { ReefViewer } from 'src/app/shared/components/reef-viewer/reef-viewer';
 import { GeotiffViewer } from 'src/app/shared/components/geotiff-viewer/geotiff-viewer';
 import { MapViewer } from 'src/app/shared/components/map-viewer/map-viewer';
-import { ISaferDropDownMenu } from 'src/app/shared/interfaces/safer.interface';
-import TileSource from 'ol/source/Tile';
-import { SaferService } from 'src/app/shared/services/safer.service';
+
 
 @Component({
   imports: [
@@ -38,23 +36,12 @@ import { SaferService } from 'src/app/shared/services/safer.service';
 
 export class RiskPredictionTool {
   sidebarService = inject(SidebarService);
-  saferService= inject(SaferService);
+  
 
   readonly active = signal(1);
 
-  menu: ISaferDropDownMenu[] = []
-  ngOnInit(){
-    this.saferService.getDropDownMenuUser()
-      .subscribe({
-        next: result => {
-          console.log(result);
-          this.menu = result;
-        },
-        error(err) {
-          console.log(err)
-        },
-      })
-  }
+  
+  
 
   siteSelection = this.sidebarService.savedSiteSelection;
   hazardSelection = this.sidebarService.savedHazardSelection;

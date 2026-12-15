@@ -13,6 +13,7 @@ import {SidebarService} from 'src/app/shared/services/sidebar.service';
 import { ReefViewer } from 'src/app/shared/components/reef-viewer/reef-viewer';
 import { GeotiffViewer } from 'src/app/shared/components/geotiff-viewer/geotiff-viewer';
 import { MapViewer } from 'src/app/shared/components/map-viewer/map-viewer';
+import { SiteInfoViewer } from 'src/app/shared/components/site-info-viewer/site-info-viewer';
 
 @Component({
   imports: [
@@ -26,7 +27,8 @@ import { MapViewer } from 'src/app/shared/components/map-viewer/map-viewer';
     Sidebar,
     ReefViewer,
     GeotiffViewer,
-    MapViewer
+    MapViewer,
+    SiteInfoViewer
 ],
   selector: 'app-risk-prediction-tool',
   styleUrl: './risk-prediction-tool.css',

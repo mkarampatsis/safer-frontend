@@ -5,39 +5,39 @@
     </p>
   </header>
 
-  @if (selectedSiteRecord; as site) {
+  @if (siteSelection()?.scenario) {
   <section aria-labelledby="site-heading">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
       <div>
         <p class="text-secondary small mb-1">
-          {{ site.level_1_country }} <span aria-hidden="true">/</span>
-          {{ site.level_2_island }} <span aria-hidden="true">/</span>
-          {{ site.level_3_site }}
+          {{ siteSelection()?.country }} <span aria-hidden="true">/</span>
+          {{ siteSelection()?.area }} <span aria-hidden="true">/</span>
+          {{ siteSelection()?.site }}
         </p>
-        <h2 id="site-heading" class="h3 mb-0">{{ site.level_3_site }}</h2>
+        <h2 id="site-heading" class="h3 mb-0">{{ siteSelection()?.site }}</h2>
       </div>
-      @if (site.type_of_monument) {
+      <!-- @if (siteInformation()?.type_of_monument) {
       <span class="badge rounded-pill text-bg-light border">
-        {{ site.type_of_monument }}
+        {{ siteInformation()?.type_of_monument }}
       </span>
-      }
+      } -->
     </div>
 
     <div class="row g-4 mb-4">
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm h-100 overflow-hidden">
-          @if (site.image_url) {
-          <img [src]="site.image_url" [alt]="'View of ' + site.level_3_site" class="site-image" />
+          <!-- @if (siteInformation()?.image) {
+          <img [src]="siteInformation()?.image" [alt]="'View of ' + siteInformation()?.site" class="site-image" />
           } @else {
           <div class="image-placeholder">
             <span class="text-secondary">No site image available</span>
           </div>
-          }
+          } -->
 
           <div class="card-body">
             <h3 class="h5">About this site</h3>
             <p class="text-secondary mb-0">
-              {{ site.site_description || 'No site description is available.' }}
+              {{ siteInformation()?.site_description || 'No site description is available.' }}
             </p>
           </div>
         </div>
@@ -53,7 +53,7 @@
           <!-- <div class="site-map" leaflet [leafletOptions]="mapOptions" [leafletLayers]="mapLayersFor(site)"
             (leafletMapReady)="onMapReady($event, site)" [attr.aria-label]="'Map showing ' + site.level_3_site">
           </div> -->
-          <app-map-viewer></app-map-viewer>
+          <app-map-viewer [locations]="placesForTrip"></app-map-viewer>
           <!-- } @else {
           <div class="map-placeholder text-secondary">
             Map coordinates are not available for this site.
@@ -69,7 +69,7 @@
           <div class="card-body">
             <h3 class="h6 text-primary">Natural environment</h3>
             <p class="text-secondary mb-0">
-              {{ site.natural_environment || 'No information available.' }}
+              {{ siteInformation()?.natural_environment || 'No information available.' }}
             </p>
           </div>
         </article>
@@ -80,7 +80,7 @@
           <div class="card-body">
             <h3 class="h6 text-primary">Historical periods</h3>
             <p class="text-secondary mb-0">
-              {{ site.historical_periods || 'No information available.' }}
+              {{ siteInformation()?.historical_periods || 'No information available.' }}
             </p>
           </div>
         </article>
@@ -91,7 +91,7 @@
           <div class="card-body">
             <h3 class="h6 text-primary">Type of monument</h3>
             <p class="text-secondary mb-0">
-              {{ site.type_of_monument || 'No information available.' }}
+              {{ siteInformation()?.type_of_monument || 'No information available.' }}
             </p>
           </div>
         </article>
@@ -102,7 +102,7 @@
           <div class="card-body">
             <h3 class="h6 text-primary">Site description</h3>
             <p class="text-secondary mb-0">
-              {{ site.site_description || 'No information available.' }}
+              {{ siteInformation()?.site_description || 'No information available.' }}
             </p>
           </div>
         </article>

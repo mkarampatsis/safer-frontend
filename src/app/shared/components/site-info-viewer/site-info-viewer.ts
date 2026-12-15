@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MapViewer } from '../map-viewer/map-viewer';
+import { SidebarService } from '../../services/sidebar.service';
+import { ISelectedSite } from '../../interfaces/site.interface';
+import type { MapLocation } from 'src/app/shared/components/map-viewer/map-viewer'
 
 type SiteRecord = {
   level_1_country: string;
@@ -21,7 +24,13 @@ type SiteRecord = {
   templateUrl: './site-info-viewer.html',
 })
 export class SiteInfoViewer {
-  selectedSiteRecord: SiteRecord | null = null;
+  sideBarService = inject(SidebarService);
 
- 
+  siteSelection = this.sideBarService.savedSiteSelection;
+  siteInformation = this.sideBarService.siteInformatiom; 
+  
+  placesForTrip: MapLocation[] = [
+  { name: 'Vathy, Ithaca', coordinates: [38.3667, 20.7167] },
+  { name: 'Frikes, Ithaca', coordinates: [38.4542, 20.6833] },
+];
 }

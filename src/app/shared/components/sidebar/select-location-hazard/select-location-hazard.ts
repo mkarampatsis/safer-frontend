@@ -151,6 +151,42 @@ export class SelectLocationHazard {
       scenario: this.selectedScenario
     });
 
+    this.saferService.getSiteInformatiom(this.selectedCountry, this.selectedSite)
+      .subscribe({
+        next: result =>{
+          console.log("Site Information",result)
+          this.sidebarService.siteInformatiom.set({
+            country: result.country,
+            site: result.site,
+            natural_environment: result.natural_environment,
+            historical_periods: result.historical_periods,
+            type_of_monument: result.historical_periods,
+            site_description: result.site_description,
+            image: result.image
+          })
+        },
+        error: err => {
+          console.log(err)
+          this.loading = false;
+        },
+      })
+
+    this.saferService.getHazardInformatiom(this.selectedSite, this.selectedHazard)
+      .subscribe({
+        next: result =>{
+          console.log("Site Information",result)
+          this.sidebarService.hazardInformation.set({
+            site: result.site,
+            hazard: result.hazard,
+            hazard_information: result.hazard_information
+          })
+        },
+        error: err => {
+          console.log(err)
+          this.loading = false;
+        },
+      })
+
     this.activeOffcanvas.close();
   }
 

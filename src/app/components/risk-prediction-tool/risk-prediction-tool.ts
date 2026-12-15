@@ -42,5 +42,4 @@ export class RiskPredictionTool {
   readonly active = signal(1);
 
   siteSelection = this.sidebarService.savedSiteSelection;
-  // hazardSelection = this.sidebarService.savedHazardSelection;
 }

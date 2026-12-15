@@ -3,9 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef } from '@angular/core';
 import { NgbActiveOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
-import { Site, Location, SelectedSite, ICountry, IArea, ISite } from 'src/app/shared/interfaces/sites.interface';
 import { ModalService } from 'src/app/shared/services/modal.service';
-import { Hazard, Scenarios, SelectedHazard } from 'src/app/shared/interfaces/hazard.interface';
 import { SidebarService } from 'src/app/shared/services/sidebar.service';
 import { ISaferDropDownMenu } from 'src/app/shared/interfaces/safer.interface';
 import { SaferService } from 'src/app/shared/services/safer.service';
@@ -29,54 +27,6 @@ export class SelectLocationHazard {
 
   loading: boolean = false;
 
-  // locations: Site[] = [
-  //   {
-  //     site: 'Greece',
-  //     locations: [
-  //       {
-  //         location: 'Ithaki',
-  //         areas: ['Frikes', 'Vathy', 'Kioni'],
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     site: 'Italy',
-  //     locations: [
-  //       {
-  //         location: 'Poligano a Mare',
-  //         areas: [],
-  //       },
-  //     ],
-  //   },
-  // // ];
-
-  // hazards: Hazard[] = [
-  //   {
-  //     type: 'Coastal Water Level',
-  //     scenario: {
-  //       name: 'Definition of scenario',
-  //       scenarions: [
-  //         {
-  //           name: 'Scenario 1',
-  //           animation: 'Critical points in the port',
-  //         },
-  //       ],
-  //     },
-  //   },
-  //   {
-  //     type: 'Land Rainfall',
-  //     scenario: {
-  //       name: 'Definition of scenario',
-  //       scenarions: [
-  //         {
-  //           name: 'Scenario 1',
-  //           animation: 'Critical points in the port',
-  //         },
-  //       ],
-  //     },
-  //   },
-  // ];
-
   countries: string[] = []
   areas: string[] = []
   sites: string[] = [];
@@ -89,15 +39,6 @@ export class SelectLocationHazard {
   selectedHazard: string = '';
   selectedScenario: string = '';
 
-  // selectedSite?: Site;
-  // selectedLocation?: Location;
-  // selectedArea = '';
-  // readonly savedSiteSelection = signal<SelectedSite | null>(null);
-
-  // selectedHazard?: Hazard;
-  // selectedScenario?: Scenarios;
-  // readonly savedHazardSelection = signal<SelectedHazard | null>(null);
-
   ngOnInit(){
     this.loading = true;
     this.saferService.getDropDownMenuUser()
@@ -107,6 +48,7 @@ export class SelectLocationHazard {
           this.countries = [...new Set(
             result.map(doc => doc.level_1_country).filter(Boolean)
           )];
+          this.initFormValues();
           this.loading = false;
           this.cdr.markForCheck();
         },
@@ -115,7 +57,8 @@ export class SelectLocationHazard {
           this.loading = false;
           this.cdr.markForCheck();
         },
-      })
+      });
+
   }
   
   onCountryChange(country: string): void {
@@ -190,38 +133,41 @@ export class SelectLocationHazard {
     )];
   }
 
+  onScenarioChange(scenario: string){
+    this.selectedScenario = scenario
+  }
+
   
-  // saveSiteSelection(): void {
-  //   if (!this.selectedSite || !this.selectedLocation) {
-  //     return;
-  //   }
+  saveSiteSelection(): void {
+    if (!this.selectedScenario) {
+      return;
+    }
 
-  //   this.sidebarService.savedSiteSelection.set({
-  //     site: this.selectedSite.site,
-  //     location: this.selectedLocation.location,
-  //     area: this.selectedArea,
-  //   });
-  //   console.log('Saved Site Selection:', this.sidebarService.savedSiteSelection());
-  //   this.activeOffcanvas.close();
-  // }
+    this.sidebarService.savedSiteSelection.set({
+      country: this.selectedCountry,
+      area: this.selectedArea,
+      site: this.selectedSite,
+      hazard: this.selectedHazard,
+      scenario: this.selectedScenario
+    });
 
-  // onHazardChange(type: string): void {
-  //   this.selectedHazard = this.hazards.find((hazard) => hazard.type === type);
-  //   this.selectedScenario = undefined;
-  // }
+    this.activeOffcanvas.close();
+  }
 
-  // onScenarioChange(name: string): void {
-  //   this.selectedScenario = this.selectedHazard?.scenario.scenarions.find(
-  //     (scenario) => scenario.name === name,
-  //   );
-  // }
+  initFormValues(){
+    const saved = this.sidebarService.savedSiteSelection();
+    if (!saved) return;
 
-  // saveHazardSelection(): void {
-  //   if (!this.selectedHazard || !this.selectedScenario) return;
+    this.onCountryChange(saved.country);
+    this.selectedArea = saved.area;
 
-  //   this.sidebarService.savedHazardSelection.set({
-  //     hazard: this.selectedHazard.type,
-  //     scenario: this.selectedScenario,
-  // //   });
-  // }
+    this.onAreaChange(saved.area);
+    this.selectedSite = saved.site;
+
+    this.onSiteChange(saved.site);
+    this.selectedHazard = saved.hazard;
+
+    this.onHazardChange(saved.hazard);
+    this.selectedScenario = saved.scenario;
+  }
 }

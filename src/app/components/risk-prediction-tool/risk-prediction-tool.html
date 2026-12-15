@@ -3,7 +3,7 @@
 		<app-sidebar></app-sidebar>
 	</div>
 
-	@if (!siteSelection() && !hazardSelection()) {
+	@if (!siteSelection()) {
 		<div class="bg-success text-white grow-1"> Choose a site and hazard to get started.</div>
 	} @else {
 
@@ -21,17 +21,13 @@
             <app-map-viewer></app-map-viewer>
 					</ng-template>
 				</li>
-			}
-			@if (hazardSelection()) {
-					<li [ngbNavItem]="2">
+				<li [ngbNavItem]="2">
 					<button ngbNavLink>Hazard Information</button>
 					<ng-template ngbNavContent>
 						<app-geotiff-viewer></app-geotiff-viewer>
 					</ng-template>
 				</li>
-			}
-			@if (siteSelection() && hazardSelection()) {
-				<li [ngbNavItem]="3">
+	  		<li [ngbNavItem]="3">
 					<button ngbNavLink>Tool</button>
 					<ng-template ngbNavContent>
 						<app-reef-viewer></app-reef-viewer>

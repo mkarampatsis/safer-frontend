@@ -79,7 +79,7 @@
       class="form-select"
       [disabled]="!selectedHazard"
       [ngModel]="selectedScenario"
-      /* (ngModelChange)="onScenarioChange($event)" */
+      (ngModelChange)="onScenarioChange($event)"
       name="scenario"
     >
       <option value="">Select a scenario</option>
@@ -88,7 +88,7 @@
       </option>
     </select>
 
-    <!-- <div class="d-flex justify-content-between mt-3">
+    <div class="d-flex justify-content-between mt-3">
       <button
         type="button"
         class="btn btn-outline-secondary"
@@ -100,21 +100,12 @@
       <button
         type="button"
         class="btn btn-outline-success"
-        [disabled]="!selectedHazard || !selectedScenario"
-        (click)="saveHazardSelection()"
-      >
-        Select Hazard
-      </button>
-
-      <button
-        type="button"
-        class="btn btn-outline-primary"
-        [disabled]="!selectedSite || !selectedLocation"
+        [disabled]="!selectedScenario"
         (click)="saveSiteSelection()"
       >
         Select Site
-      </button> -->
-    <!-- </div> -->
+      </button>
+    </div>
   } 
 </div>
 

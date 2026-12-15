@@ -14,7 +14,6 @@ import { ReefViewer } from 'src/app/shared/components/reef-viewer/reef-viewer';
 import { GeotiffViewer } from 'src/app/shared/components/geotiff-viewer/geotiff-viewer';
 import { MapViewer } from 'src/app/shared/components/map-viewer/map-viewer';
 
-
 @Component({
   imports: [
     NgbNavContent,
@@ -40,9 +39,6 @@ export class RiskPredictionTool {
 
   readonly active = signal(1);
 
-  
-  
-
   siteSelection = this.sidebarService.savedSiteSelection;
-  hazardSelection = this.sidebarService.savedHazardSelection;
+  // hazardSelection = this.sidebarService.savedHazardSelection;
 }

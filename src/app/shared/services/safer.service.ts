@@ -14,6 +14,10 @@ export class SaferService {
     return this.http.get<ISaferDropDownMenu[]>(`${SAFER_URL}/menu`);
   }
 
+  getAllSiteInformatiom(){
+    return this.http.get<ISiteInformation[]>(`${SAFER_URL}/site`)
+  }
+
   getSiteInformatiom(country:string, site:string){
     return this.http.get<ISiteInformation>(`${SAFER_URL}/country/${country}/site/${site}`)
   }

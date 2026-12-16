@@ -6,6 +6,11 @@ export interface ISelectedSite {
   scenario: string;
 }
 
+export interface IMap {
+  name: string;
+  coordinates: [number, number]
+}
+
 export interface ISiteInformation {
   country: string;
   site: string;
@@ -14,10 +19,7 @@ export interface ISiteInformation {
   type_of_monument: string;
   site_description: string;
   image: string,
-  map: {
-    name: string;
-    coordinates: [number, number];
-  }
+  map: IMap
 }
 
 export interface IHazardInformation {

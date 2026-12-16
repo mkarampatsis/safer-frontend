@@ -16,24 +16,11 @@
         </p>
         <h2 id="site-heading" class="h3 mb-0">{{ siteSelection()?.site }}</h2>
       </div>
-      <!-- @if (siteInformation()?.type_of_monument) {
-      <span class="badge rounded-pill text-bg-light border">
-        {{ siteInformation()?.type_of_monument }}
-      </span>
-      } -->
     </div>
 
     <div class="row g-4 mb-4">
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm h-100 overflow-hidden">
-          <!-- @if (siteInformation()?.image) {
-          <img [src]="siteInformation()?.image" [alt]="'View of ' + siteInformation()?.site" class="site-image" />
-          } @else {
-          <div class="image-placeholder">
-            <span class="text-secondary">No site image available</span>
-          </div>
-          } -->
-
           <div class="card-body">
             <h3 class="h5">About this site</h3>
             <p class="text-secondary mb-0">
@@ -49,16 +36,7 @@
             <h3 class="h5 mb-0">Location map</h3>
           </div>
 
-          <!-- @if (hasCoordinates(site)) { -->
-          <!-- <div class="site-map" leaflet [leafletOptions]="mapOptions" [leafletLayers]="mapLayersFor(site)"
-            (leafletMapReady)="onMapReady($event, site)" [attr.aria-label]="'Map showing ' + site.level_3_site">
-          </div> -->
           <app-map-viewer [locations]="placesForTrip()"></app-map-viewer>
-          <!-- } @else {
-          <div class="map-placeholder text-secondary">
-            Map coordinates are not available for this site.
-          </div>
-          } -->
         </div>
       </div>
     </div>

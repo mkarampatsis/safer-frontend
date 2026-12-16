@@ -2,43 +2,37 @@
   <div class="my-2">
     <app-sidebar></app-sidebar>
   </div>
-
   @if (!siteSelection()) {
-  <div class="bg-success text-white grow-1"> Choose a site and hazard to get started.</div>
+    <div class="text-center my-3">
+      <h4 class="fw-semibold">Select Location & Hazard to get started</h4>
+    </div>
+    @if (map().length>0) {
+      <app-map-viewer [locations]="map()"></app-map-viewer>
+    } 
   } @else {
-  <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
-    @if (siteSelection()) {
-    <li [ngbNavItem]="1">
-      <button ngbNavLink>Site Information</button>
-      <ng-template ngbNavContent>
-        <!-- <p>
-							Raw denim you probably haven't heard of them jean shorts Austin. Nesciunt tofu stumptown aliqua, retro synth
-							master cleanse. Mustache cliche tempor, williamsburg carles vegan helvetica. Reprehenderit butcher retro
-							keffiyeh dreamcatcher synth. Cosby sweater eu banh mi, qui irure terry richardson ex squid. Aliquip placeat
-							salvia cillum iphone. Seitan aliquip quis cardigan american apparel, butcher voluptate nisi qui.
-						</p>
-            <app-map-viewer></app-map-viewer> -->
-        <app-site-info-viewer></app-site-info-viewer>
-      </ng-template>
-    </li>
-    <li [ngbNavItem]="2">
-      <button ngbNavLink>Hazard Information</button>
-      <ng-template ngbNavContent>
-        <app-geotiff-viewer></app-geotiff-viewer>
-      </ng-template>
-    </li>
-    <li [ngbNavItem]="3">
-      <button ngbNavLink>Tool</button>
-      <ng-template ngbNavContent>
-        <app-reef-viewer></app-reef-viewer>
-      </ng-template>
-    </li>
-    }
-  </ul>
+    <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
+      <li [ngbNavItem]="1">
+        <button ngbNavLink>Site Information</button>
+        <ng-template ngbNavContent>
+          <app-site-info-viewer></app-site-info-viewer>
+        </ng-template>
+      </li>
+      <li [ngbNavItem]="2">
+        <button ngbNavLink>Hazard Information</button>
+        <ng-template ngbNavContent>
+          <!-- <app-geotiff-viewer></app-geotiff-viewer> -->
+          <app-hazard-info-viewer></app-hazard-info-viewer> 
+        </ng-template>
+      </li>
+      <li [ngbNavItem]="3">
+        <button ngbNavLink>Tool</button>
+        <ng-template ngbNavContent>
+          <app-reef-viewer></app-reef-viewer>
+        </ng-template>
+      </li>
+    </ul>
 
-  <div [ngbNavOutlet]="nav" class="mt-2"></div>
-
-  <!-- <pre>Active: {{ active() }}</pre> -->
+    <div [ngbNavOutlet]="nav" class="mt-2"></div>
   }
 
 </div>

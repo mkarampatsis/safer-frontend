@@ -168,7 +168,6 @@ export class SelectLocationHazard {
               coordinates: [latitude, longitude]
             }
           })
-          console.log(this.sidebarService.siteInformatiom())
         },
         error: err => {
           console.log(err)

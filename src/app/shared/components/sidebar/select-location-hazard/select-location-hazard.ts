@@ -154,7 +154,7 @@ export class SelectLocationHazard {
     this.saferService.getSiteInformatiom(this.selectedCountry, this.selectedSite)
       .subscribe({
         next: result =>{
-          console.log("Site Information",result)
+          const [latitude, longitude] = result.map.coordinates;
           this.sidebarService.siteInformatiom.set({
             country: result.country,
             site: result.site,
@@ -162,8 +162,13 @@ export class SelectLocationHazard {
             historical_periods: result.historical_periods,
             type_of_monument: result.historical_periods,
             site_description: result.site_description,
-            image: result.image
+            image: result.image,
+            map: {
+              name: result.map.name,
+              coordinates: [latitude, longitude]
+            }
           })
+          console.log(this.sidebarService.siteInformatiom())
         },
         error: err => {
           console.log(err)
@@ -174,7 +179,6 @@ export class SelectLocationHazard {
     this.saferService.getHazardInformatiom(this.selectedSite, this.selectedHazard)
       .subscribe({
         next: result =>{
-          console.log("Site Information",result)
           this.sidebarService.hazardInformation.set({
             site: result.site,
             hazard: result.hazard,

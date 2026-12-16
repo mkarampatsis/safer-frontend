@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MapViewer } from '../map-viewer/map-viewer';
 import { SidebarService } from '../../services/sidebar.service';
 import { ISelectedSite } from '../../interfaces/site.interface';
@@ -29,8 +29,20 @@ export class SiteInfoViewer {
   siteSelection = this.sideBarService.savedSiteSelection;
   siteInformation = this.sideBarService.siteInformatiom; 
   
-  placesForTrip: MapLocation[] = [
-  { name: 'Vathy, Ithaca', coordinates: [38.3667, 20.7167] },
-  { name: 'Frikes, Ithaca', coordinates: [38.4542, 20.6833] },
-];
+  placesForTrip = computed<MapLocation[]>(() => {
+    const map = this.siteInformation()?.map;
+
+    if (!map?.name || !map.coordinates) {
+      return [];
+    }
+
+    return [{
+      name: map.name,
+      coordinates: map.coordinates,
+    }];
+  });
+  // placesForTrip: MapLocation[] = [
+  //   { name: 'Vathy, Ithaca', coordinates: [38.3667, 20.7167] },
+  //   { name: 'Frikes, Ithaca', coordinates: [38.4542, 20.6833] },
+  // ];
 }

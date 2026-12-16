@@ -53,7 +53,7 @@
           <!-- <div class="site-map" leaflet [leafletOptions]="mapOptions" [leafletLayers]="mapLayersFor(site)"
             (leafletMapReady)="onMapReady($event, site)" [attr.aria-label]="'Map showing ' + site.level_3_site">
           </div> -->
-          <app-map-viewer [locations]="placesForTrip"></app-map-viewer>
+          <app-map-viewer [locations]="placesForTrip()"></app-map-viewer>
           <!-- } @else {
           <div class="map-placeholder text-secondary">
             Map coordinates are not available for this site.

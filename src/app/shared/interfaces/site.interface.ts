@@ -13,7 +13,11 @@ export interface ISiteInformation {
   historical_periods: string;
   type_of_monument: string;
   site_description: string;
-  image: string
+  image: string,
+  map: {
+    name: string;
+    coordinates: [number, number];
+  }
 }
 
 export interface IHazardInformation {

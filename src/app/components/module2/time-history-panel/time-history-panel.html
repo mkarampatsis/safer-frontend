@@ -3,75 +3,90 @@
     General domain time histories
   </div>
 
+  <article class="chart-card">
+    <div class="chart-heading">
+      <h3>Chart JS</h3>
+      <span>Test Test</span>
+    </div>
+
+    <div class="chart-plot">
+      <app-chart-viewer  [data]="salesChartData"></app-chart-viewer>
+
+      <div class="time-cursor" [style.left.%]="timePercent"></div>
+    </div>
+
+    <div class="axis-labels">
+      <span>0 h</span><span>18 h</span><span>36 h</span><span>54 h</span><span>72 h</span>
+    </div>
+  </article>
+
   @for (chart of charts.slice(0, 2); track chart.title) {
-    <article class="chart-card">
-      <div class="chart-heading">
-        <h3>{{ chart.title }}</h3>
-        <span>{{ chart.value }}</span>
-      </div>
+  <article class="chart-card">
+    <div class="chart-heading">
+      <h3>{{ chart.title }}</h3>
+      <span>{{ chart.value }}</span>
+    </div>
 
-      <div class="chart-plot">
-        <svg viewBox="0 0 700 160" preserveAspectRatio="none" role="img"
-             [attr.aria-label]="chart.title + ' over time'">
-          <g class="grid-lines">
-            <line x1="0" y1="30" x2="700" y2="30" />
-            <line x1="0" y1="70" x2="700" y2="70" />
-            <line x1="0" y1="110" x2="700" y2="110" />
-            <line x1="0" y1="150" x2="700" y2="150" />
-          </g>
-          <path class="chart-area" [attr.d]="chart.area" />
-          <path class="chart-line" [attr.d]="chart.path" />
-        </svg>
+    <div class="chart-plot">
+      <svg viewBox="0 0 700 160" preserveAspectRatio="none" role="img" [attr.aria-label]="chart.title + ' over time'">
+        <g class="grid-lines">
+          <line x1="0" y1="30" x2="700" y2="30" />
+          <line x1="0" y1="70" x2="700" y2="70" />
+          <line x1="0" y1="110" x2="700" y2="110" />
+          <line x1="0" y1="150" x2="700" y2="150" />
+        </g>
+        <path class="chart-area" [attr.d]="chart.area" />
+        <path class="chart-line" [attr.d]="chart.path" />
+      </svg>
 
-        <div class="time-cursor" [style.left.%]="timePercent"></div>
-      </div>
+      <div class="time-cursor" [style.left.%]="timePercent"></div>
+    </div>
 
-      <div class="axis-labels">
-        <span>0 h</span><span>18 h</span><span>36 h</span><span>54 h</span><span>72 h</span>
-      </div>
-    </article>
+    <div class="axis-labels">
+      <span>0 h</span><span>18 h</span><span>36 h</span><span>54 h</span><span>72 h</span>
+    </div>
+  </article>
   }
 
   <div class="panel-subheading point-heading">
     Special point time histories
     @if (selectedPoint(); as point) {
-      <span>({{ point.id }})</span>
+    <span>({{ point.id }})</span>
     } @else {
-      <span>(select a point on the map)</span>
+    <span>(select a point on the map)</span>
     }
   </div>
 
   @for (chart of charts.slice(2); track chart.title) {
-    <article class="chart-card">
-      <div class="chart-heading">
-        <h3>
-          {{ chart.title }}
-          @if (selectedPoint(); as point) {
-            <span>at {{ point.id }}</span>
-          }
-        </h3>
-        <span>{{ chart.value }}</span>
-      </div>
+  <article class="chart-card">
+    <div class="chart-heading">
+      <h3>
+        {{ chart.title }}
+        @if (selectedPoint(); as point) {
+        <span>at {{ point.id }}</span>
+        }
+      </h3>
+      <span>{{ chart.value }}</span>
+    </div>
 
-      <div class="chart-plot">
-        <svg viewBox="0 0 700 160" preserveAspectRatio="none" role="img"
-             [attr.aria-label]="chart.title + ' over time'">
-          <g class="grid-lines">
-            <line x1="0" y1="30" x2="700" y2="30" />
-            <line x1="0" y1="70" x2="700" y2="70" />
-            <line x1="0" y1="110" x2="700" y2="110" />
-            <line x1="0" y1="150" x2="700" y2="150" />
-          </g>
-          <path class="chart-area" [attr.d]="chart.area" />
-          <path class="chart-line" [attr.d]="chart.path" />
-        </svg>
+    <div class="chart-plot">
+      <svg viewBox="0 0 700 160" preserveAspectRatio="none" role="img" [attr.aria-label]="chart.title + ' over time'">
+        <g class="grid-lines">
+          <line x1="0" y1="30" x2="700" y2="30" />
+          <line x1="0" y1="70" x2="700" y2="70" />
+          <line x1="0" y1="110" x2="700" y2="110" />
+          <line x1="0" y1="150" x2="700" y2="150" />
+        </g>
+        <path class="chart-area" [attr.d]="chart.area" />
+        <path class="chart-line" [attr.d]="chart.path" />
+      </svg>
 
-        <div class="time-cursor" [style.left.%]="timePercent"></div>
-      </div>
+      <div class="time-cursor" [style.left.%]="timePercent"></div>
+    </div>
 
-      <div class="axis-labels">
-        <span>0 h</span><span>18 h</span><span>36 h</span><span>54 h</span><span>72 h</span>
-      </div>
-    </article>
+    <div class="axis-labels">
+      <span>0 h</span><span>18 h</span><span>36 h</span><span>54 h</span><span>72 h</span>
+    </div>
+  </article>
   }
 </div>

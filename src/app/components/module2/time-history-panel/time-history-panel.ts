@@ -1,6 +1,8 @@
 import { Component, input } from '@angular/core';
-import { DemoSite } from '../spatial-viewer/spatial-viewer';
+// import { DemoSite } from '../spatial-viewer/spatial-viewer';
 import { MonitoringPoint, Site } from 'src/app/shared/interfaces/module2.interface';
+import { ChartViewer } from 'src/app/shared/components/chart-viewer/chart-viewer';
+import { ChartData } from 'chart.js';
 
 interface DemoChart {
   title: string;
@@ -10,7 +12,7 @@ interface DemoChart {
 }
 
 @Component({
-  imports: [],
+  imports: [ChartViewer],
   selector: 'app-time-history-panel',
   styleUrl: './time-history-panel.css',
   templateUrl: './time-history-panel.html',
@@ -20,7 +22,24 @@ export class TimeHistoryPanel {
   selectedPoint = input<MonitoringPoint | null>(null);
   selectedTime = input(48);
   
-
+  salesChartData: ChartData<'line', number[], string> = {
+    labels: ['May 10', 'May 11', 'May 12', 'May 13'],
+    datasets: [
+      {
+        label: 'Sales',
+        data: [467, 576, 572, 79],
+        borderColor: 'blue',
+        backgroundColor: 'blue',
+      },
+      {
+        label: 'Profit',
+        data: [542, 542, 536, 327],
+        borderColor: 'limegreen',
+        backgroundColor: 'limegreen',
+      },
+    ],
+  };
+  
   readonly charts: DemoChart[] = [
     {
       title: 'Flood inundation area',

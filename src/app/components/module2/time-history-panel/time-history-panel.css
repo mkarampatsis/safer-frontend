@@ -64,7 +64,8 @@
 
 .chart-plot {
   position: relative;
-  height: 115px;
+  /* Comment from markos */
+  /* height: 115px; */
   overflow: hidden;
 }
 

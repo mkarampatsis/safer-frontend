@@ -7,6 +7,7 @@ import { Module4 } from './components/module4/module4';
 import { RiskPredictionTool } from './components/risk-prediction-tool/risk-prediction-tool';
 import { ReefViewer } from './shared/components/reef-viewer/reef-viewer';
 import { Login } from './components/login/login';
+import { CadastreCenter } from './components/cadastre-center/cadastre-center';
 
 export const routes: Routes = [
   { path: 'module1', component: Module1 },
@@ -16,5 +17,6 @@ export const routes: Routes = [
   { path: 'landing', component: Landing },
   { path: 'login', component:Login},
   { path: 'risk-prediction-tool', component: RiskPredictionTool},
+  { path:'cadastre-center', component:CadastreCenter},
   { path: '', redirectTo: '/landing', pathMatch: 'full' },
 ];

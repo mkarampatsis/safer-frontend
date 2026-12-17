@@ -1,0 +1,23 @@
+<div class="map-frame">
+  <div
+    class="map"
+    leaflet
+    [leafletOptions]="mapOptions"
+    [leafletLayers]="mapLayers"
+    [attr.aria-label]="'Map for ' + (site()?.name ?? 'selected site')"
+  ></div>
+
+  <div class="map-status">
+    <span class="status-dot"></span>
+    Demo spatial layer
+    <span class="mx-2">·</span>
+    {{ time() }} hours
+  </div>
+
+  <div class="layer-legend">
+    <div class="fw-semibold mb-2">Layers</div>
+    <div><span class="legend-swatch water"></span>Water depth</div>
+    <div><span class="legend-swatch land"></span>Land use</div>
+    <div><span class="legend-swatch point"></span>Monitoring points</div>
+  </div>
+</div>

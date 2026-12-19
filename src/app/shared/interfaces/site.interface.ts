@@ -28,3 +28,13 @@ export interface IHazardInformation {
   hazard_information: string;
 }
 
+export interface ICriticalPoints {
+  site: string
+  point: string
+  X_EGSA87_m: number
+  Y_EGSA87_m: number
+  latitude_WGS84: number
+  longitude_WGS84: number
+  still_water_depth_m: number
+  distance_to_shore_m: number
+}

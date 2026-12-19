@@ -11,7 +11,7 @@ import {
 import { Sidebar } from 'src/app/shared/components/sidebar/sidebar';
 import { SidebarService } from 'src/app/shared/services/sidebar.service';
 import { ReefViewer } from 'src/app/shared/components/reef-viewer/reef-viewer';
-import { GeotiffViewer } from 'src/app/shared/components/geotiff-viewer/geotiff-viewer';
+// import { GeotiffViewer } from 'src/app/shared/components/geotiff-viewer/geotiff-viewer';
 import { MapViewer } from 'src/app/shared/components/map-viewer/map-viewer';
 import { SiteInfoViewer } from 'src/app/shared/components/site-info-viewer/site-info-viewer';
 import { HazardInfoViewer } from 'src/app/shared/components/hazard-info-viewer/hazard-info-viewer';
@@ -29,7 +29,7 @@ import { IMap, ISiteInformation } from 'src/app/shared/interfaces/site.interface
     NgbNavOutlet,
     Sidebar,
     ReefViewer,
-    GeotiffViewer,
+    // GeotiffViewer,
     MapViewer,
     SiteInfoViewer,
     HazardInfoViewer

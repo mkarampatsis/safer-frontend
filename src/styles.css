@@ -22,3 +22,11 @@
   background-color: #98c93b !important;
   border-color: #98c93b !important;
 }
+
+.border-safer-color {
+  border: 1px solid #98c93b !important;
+}
+
+.border-bottom-safer-color {
+  border-bottom: 1px solid #98c93b !important;
+}

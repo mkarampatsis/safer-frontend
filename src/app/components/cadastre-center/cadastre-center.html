@@ -1,4 +1,63 @@
-<div class="text-center my-3">
-  <h4 class="fw-semibold">Select Critical Points to explore  </h4>
+<div class="d-flex flex-column">
+  <div class="text-center my-3">
+    <h4 class="fw-semibold">Critical Points to Explore</h4>
+  </div>
+  <main>
+    <div class="d-flex flex-row gap-3">
+      <div class="w-75">
+        <app-map-viewer [locations]="mapPoints()"></app-map-viewer>
+      </div>
+      <div class="w-25 ">
+        <!-- <h5 class="safer-green-color">Select Critical Point</h5> -->
+        <form [formGroup]="form">
+          <div class="card border-safer-color">
+            <div class="card-header border-bottom-safer-color bg-transparent">
+              <div class="form-check">
+                <input #selectAll id="selectAll" type="checkbox" class="form-check-input" [checked]="allSelected"
+                  [indeterminate]="partiallySelected" [disabled]="pointsArray.length === 0"
+                  (change)="toggleAll(selectAll.checked)" />
+
+                <label class="form-check-label fw-semibold safer-green-color" for="selectAll">
+                  Select all critical points
+                </label>
+              </div>
+            </div>
+
+            <div class="card-body checkbox-list" formArrayName="points">
+              @for (item of points; track $index; let i = $index) {
+              <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" [id]="'criticalPoint-' + i" [formControlName]="i" />
+
+                <label class="form-check-label" [for]="'criticalPoint-' + i">
+                  {{ item.site }} — {{ item.point }}
+                </label>
+              </div>
+              }
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
 </div>
-<app-map-viewer [locations]="map()"></app-map-viewer> 
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 my-3">
+  @for (item of selectedCriticalPoints; track item) {
+    <div class="col">
+      <div class="card border-safer-color h-100">
+        <div class="card-header border-bottom-safer-color bg-transparent fw-semibold">
+          {{ item.site }} — {{ item.point }}
+        </div>
+
+        <div class="card-body">
+          <ul class="mb-0">
+            <li>X_EGSA87_m: {{ item.X_EGSA87_m }}</li>
+            <li>Y_EGSA87_m: {{ item.Y_EGSA87_m }}</li>
+            <li>Distance to shore: {{ item.distance_to_shore_m }} m</li>
+            <li>Still water depth: {{ item.still_water_depth_m }} m</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  }
+</div>

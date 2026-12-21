@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "geojson": "/home/marka/projects/convertVtp/maps_1/surface.geojson",
+  "geotiff": "/home/marka/projects/convertVtp/maps_1/elevation.tif",
+  "crs": "EPSG:32632",
+  "points": 29046,
+  "triangles": 57400,
+  "width": 700,
+  "height": 1025,
+  "resolution_m": 0.5,
+  "min_z": -2.1126019954681396,
+  "max_z": 194.51368713378906
+}

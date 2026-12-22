@@ -48,6 +48,10 @@
   border-radius: 50%;
 }
 
+.layer-selector {
+  max-width: 240px;
+}
+
 .status-dot,
 .water {
   background: #16b9e8;

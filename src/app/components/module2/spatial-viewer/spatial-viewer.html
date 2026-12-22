@@ -1,4 +1,4 @@
-<div class="map-frame">
+<!-- <div class="map-frame">
   <div
     class="map"
     leaflet
@@ -20,4 +20,73 @@
     <div><span class="legend-swatch land"></span>Land use</div>
     <div><span class="legend-swatch point"></span>Monitoring points</div>
   </div>
+</div> -->
+<div class="map-frame">
+
+  <div class="layer-selector mb-2">
+    <label for="layerSelect" class="form-label">
+      Map layer
+    </label>
+
+    <select
+      id="layerSelect"
+      class="form-select form-select-sm"
+      [ngModel]="selectedLayer"
+      (ngModelChange)="onLayerChange($event)"
+    >
+      <option value="leaflet">Leaflet (default)</option>
+      <option value="geojson">GeoJSON</option>
+      <option value="geotiff">GeoTIFF</option>
+    </select>
+  </div>
+
+  <div
+    class="map"
+    leaflet
+    [leafletOptions]="mapOptions"
+    [leafletLayers]="mapLayers"
+    (leafletMapReady)="onMapReady($event)"
+    [attr.aria-label]="'Map for ' + (site()?.name ?? 'selected site')"
+  ></div>
+
+  @if (loading) {
+    <div class="text-muted mt-2">Loading layer...</div>
+  }
+
+  @if (layerError) {
+    <div class="alert alert-warning mt-2" role="alert">
+      {{ layerError }}
+    </div>
+  }
+
+  <div class="map-status">
+    <span class="status-dot"></span>
+    {{ selectedLayer === 'leaflet' ? 'Base map' : selectedLayer }}
+    <span class="mx-2">·</span>
+    {{ time() }} hours
+  </div>
+
+  <div class="layer-legend">
+    <div class="fw-semibold mb-2">Layers</div>
+
+    @if (selectedLayer === 'geojson') {
+      <div>
+        <span class="legend-swatch land"></span>
+        GeoJSON features
+      </div>
+    }
+
+    @if (selectedLayer === 'geotiff') {
+      <div>
+        <span class="legend-swatch water"></span>
+        Water depth
+      </div>
+    }
+
+    <div>
+      <span class="legend-swatch point"></span>
+      Monitoring points
+    </div>
+  </div>
+
 </div>

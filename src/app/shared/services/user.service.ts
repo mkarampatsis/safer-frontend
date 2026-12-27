@@ -4,6 +4,9 @@ import { environment } from 'src/environments/environment';
 import { IRegisterUser, IUser } from '../interfaces/user';
 import { Router } from '@angular/router';
 
+const USER_URL = `${environment.apiURL}/api/user`;
+const AUTH_URL = `${environment.apiURL}/api/auth`;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -24,6 +27,7 @@ export class UserService {
   }   
   
   registerUser(userData: Partial<IRegisterUser>) {
-    return this.http.post<IUser>(`${environment.apiURL}/user/register`, userData);
+    console.log(userData);
+    return this.http.post<IUser>(`${AUTH_URL}/register`, userData);
   }  
 }

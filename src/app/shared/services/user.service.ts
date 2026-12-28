@@ -27,7 +27,6 @@ export class UserService {
   }   
   
   registerUser(userData: Partial<IRegisterUser>) {
-    console.log(userData);
     return this.http.post<IUser>(`${AUTH_URL}/register`, userData);
   }  
 }

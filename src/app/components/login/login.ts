@@ -102,11 +102,13 @@ export class Login {
     // console.log('Sign-up form submitted with values:', value);
     this.userService.registerUser({
       email: value.email || undefined,
-      name: `${value.firstname} ${value.lastname}`,
+      firstname: value.firstname || undefined,
+      lastname: value.lastname || undefined,
+      // name: `${value.firstname} ${value.lastname}`,
       password: value.password || undefined
     }).subscribe({
       next: (res) => {
-        // console.log('User registered successfully', res);
+        console.log('User registered successfully', res);
         this.signUpForm.reset();
         this.newUser = false;
       },

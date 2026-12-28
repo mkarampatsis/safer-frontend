@@ -14,6 +14,8 @@ export interface IUser {
 
 export interface IRegisterUser {
   email: string;
-  name: string;
+  firstname: string;
+  lastname: string;
+  // name: string;
   password: string;
 }

@@ -5,8 +5,9 @@ import { IUser } from '../interfaces/user';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { GoogleClientId } from '../../shared/config';
+import { EmailValidator } from '@angular/forms';
 
-const API_AUTH_URL = `${environment.apiURL}/auth`;
+const API_AUTH_URL = `${environment.apiURL}/api/auth`;
 
 declare const google: any;
 
@@ -46,6 +47,7 @@ export class AuthService {
   }
 
   loginUser(credentials: {email: string, password:string}) {
+    console.log(`${API_AUTH_URL}/login`);
     return this.http.post<{token:string}>(`${API_AUTH_URL}/login`,{credentials});
   }
 

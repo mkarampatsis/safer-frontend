@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { IUser } from '../interfaces/user';
+import { ISignUser, IUser } from '../interfaces/user';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { GoogleClientId } from '../../shared/config';
@@ -21,25 +21,17 @@ export class AuthService {
   user = signal<IUser | null>(null);
 
   constructor() {
-    const access_token = localStorage.getItem("access_token");
-    if (access_token) {
+    const accessΤoken = localStorage.getItem("accessToken");
+    if (accessΤoken) {
       
-      const decodedTokenSubject = jwtDecode(access_token) as unknown as IUser;
+      const decodedTokenSubject = jwtDecode(accessΤoken) as unknown as IUser;
       this.user.set({
-        userId: decodedTokenSubject.userId,
         email: decodedTokenSubject.email,
-        name: decodedTokenSubject.name,
-        photoUrl: decodedTokenSubject.photoUrl,
+        firstname: decodedTokenSubject.firstname,
+        lastname: decodedTokenSubject.lastname,
         roles: decodedTokenSubject.roles
       });
     }
-    // effect(() => {
-    //   if (this.user()) {
-    //     console.log('User logged in:', this.user()?.email);
-    //   } else {
-    //     console.log('No user logged in');
-    //   }
-    // });
   }
   
   loginGoogle(token: string) {
@@ -48,12 +40,12 @@ export class AuthService {
 
   loginUser(credentials: {email: string, password:string}) {
     console.log(`${API_AUTH_URL}/login`);
-    return this.http.post<{token:string}>(`${API_AUTH_URL}/login`,{credentials});
+    return this.http.post<ISignUser>(`${API_AUTH_URL}/login`,{credentials});
   }
 
   logout() {
     this.user.set(null);
-    localStorage.removeItem('access_token');
+    localStorage.removeItem('accessToken');
     this.router.navigate(['/login']);
   }
   

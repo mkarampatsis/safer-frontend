@@ -6,6 +6,7 @@ import {
   Validators, 
   AbstractControl, } from '@angular/forms';
 import { jwtDecode } from 'jwt-decode';
+import { IUser } from 'src/app/shared/interfaces/user';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { UserService } from 'src/app/shared/services/user.service';
 
@@ -82,17 +83,13 @@ export class Login {
   }
 
   loginWithEmail(value: Partial<{ email: string|null; password: string|null; }>) {
-    console.log('Login form submitted with values:', value);
-    this.authService.loginUser({
-      email: value.email || '',
-      password: value.password || ''
-    }).subscribe({
+    this.authService.loginUser({email: value.email || '', password: value.password || ''})
+    .subscribe({
       next: (res) => {
-        // console.log('Login successful', res);
-        const decodedToken = jwtDecode(res.token);
-        this.authService.user.set(decodedToken as any);
-        localStorage.setItem('accessToken', res.token);
-        this.authService.router.navigate(['/than-cad']);
+        const decodedToken = jwtDecode(res.accessToken);
+        this.authService.user.set(decodedToken as IUser);
+        localStorage.setItem('accessToken', res.accessToken);
+        this.authService.router.navigate(['']);
       },
       error: (err) => console.error('Login error', err),
     });
@@ -108,7 +105,6 @@ export class Login {
       password: value.password || undefined
     }).subscribe({
       next: (res) => {
-        console.log('User registered successfully', res);
         this.signUpForm.reset();
         this.newUser = false;
       },

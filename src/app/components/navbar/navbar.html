@@ -2,7 +2,23 @@
   <a routerLink="/" class="btn btn-outline-success" role="button" ngbTooltip="Home Page"><i class="bi bi-house"></i></a>
   <a routerLink="cadastre-center" class="btn btn-outline-success" role="button">Cadastre and Site Information Center</a>
   <a routerLink="risk-prediction-tool" class="btn btn-outline-success" role="button">Multi-hazard Risk Prediction Tool</a>
-  <a routerLink="module2" class="btn btn-outline-success" role="button">Early Warning System</a>
+  <a 
+    /* routerLink="module2"  */
+    [routerLink]="!user() ? null : '/module2'"
+    [attr.aria-disabled]="!user() || null"
+    [attr.tabindex]="!user() ? -1 : null"
+    [class.disabled-link]="!user()"
+    class="btn btn-outline-success" 
+    role="button"
+  >Early Warning System</a>
   <a routerLink="module4" class="btn btn-outline-success" role="button">SAFER Community Preparedness Toolkit</a>
-  <a routerLink="login" class="btn btn-outline-success" role="button" ngbTooltip="Login Page"><i class="bi bi-box-arrow-in-right"></i></a>
+  @if(!user()){
+    <a routerLink="login" class="btn btn-outline-success" role="button" ngbTooltip="Login Page">
+      <i class="bi bi-box-arrow-in-right"></i>
+    </a>
+  } @else {
+    <a routerLink="login" class="btn btn-outline-success" role="button" ngbTooltip="Logout" (click)="logout()">
+      <i class="bi bi-box-arrow-in-left"></i>
+    </a>
+  }
 </nav>

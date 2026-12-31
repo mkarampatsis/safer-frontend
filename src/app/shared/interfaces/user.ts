@@ -5,10 +5,9 @@ export interface IRoles {
 }
 
 export interface IUser {
-  userId: string;
   email: string;
-  name: string;
-  photoUrl: string;
+  firstname: string;
+  lastname: string;
   roles: IRoles[];
 }
 
@@ -16,6 +15,12 @@ export interface IRegisterUser {
   email: string;
   firstname: string;
   lastname: string;
-  // name: string;
   password: string;
+}
+
+
+export interface ISignUser {
+  accessToken: string
+  user: IUser
+  message: string
 }

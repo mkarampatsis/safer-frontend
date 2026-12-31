@@ -4,10 +4,10 @@
   <a routerLink="risk-prediction-tool" class="btn btn-outline-success" role="button">Multi-hazard Risk Prediction Tool</a>
   <a 
     /* routerLink="module2"  */
-    [routerLink]="!user() ? null : '/module2'"
-    [attr.aria-disabled]="!user() || null"
-    [attr.tabindex]="!user() ? -1 : null"
-    [class.disabled-link]="!user()"
+    [routerLink]="!isUserLoggedIn && !hasUserRole ? null : '/module2'"
+    [attr.aria-disabled]="!isUserLoggedIn && !hasUserRole || null"
+    [attr.tabindex]="!isUserLoggedIn && !hasUserRole ? -1 : null"
+    [class.disabled-link]="!isUserLoggedIn && !hasUserRole"
     class="btn btn-outline-success" 
     role="button"
   >Early Warning System</a>

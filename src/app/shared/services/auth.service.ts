@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { ISignUser, IUser } from '../interfaces/user';
+import { ISignUser, IUser } from '../interfaces/user.interface';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { GoogleClientId } from '../../shared/config';

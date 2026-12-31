@@ -1,22 +1,37 @@
 import { Routes } from '@angular/router';
-import { Landing } from './components/landing/landing';
-import { Module1 } from './components/module1/module1';
-import { Module2 } from './components/module2/module2';
-import { Module3 } from './components/module3/module3';
-import { Module4 } from './components/module4/module4';
-import { RiskPredictionTool } from './components/risk-prediction-tool/risk-prediction-tool';
-import { ReefViewer } from './shared/components/reef-viewer/reef-viewer';
-import { Login } from './components/login/login';
-import { CadastreCenter } from './components/cadastre-center/cadastre-center';
+import { hasUserRoleGuard } from './shared/guards/has-user-role-guard';
+import { isLoggedInGuard } from './shared/guards/is-logged-in-guard';
 
 export const routes: Routes = [
-  { path: 'module1', component: Module1 },
-  { path: 'module2', component: Module2 },
-  { path: 'module3', component: Module3 },
-  { path: 'module4', component: Module4 },
-  { path: 'landing', component: Landing },
-  { path: 'login', component:Login},
-  { path: 'risk-prediction-tool', component: RiskPredictionTool},
-  { path:'cadastre-center', component:CadastreCenter},
+  { 
+    path: 'module1',
+    loadComponent: () => import('src/app/components/module1/module1').then(m=>m.Module1)
+  },
+  { path: 'module2',
+    loadComponent: () => import('src/app/components/module2/module2').then(m=>m.Module2)
+  },
+  { path: 'module3',
+    loadComponent: () => import('src/app/components/module3/module3').then(m=>m.Module3),
+    canActivate: [isLoggedInGuard, hasUserRoleGuard] },
+  { 
+    path: 'module4',
+    loadComponent: () => import('src/app/components/module4/module4').then(m=>m.Module4)
+  },
+  { 
+    path: 'landing', 
+    loadComponent: () => import('src/app/components/landing/landing').then(m=>m.Landing)
+  },
+  { 
+    path: 'login',
+    loadComponent: () => import('src/app/components/login/login').then(m=>m.Login)
+  },
+  { path: 'risk-prediction-tool',
+    loadComponent: () => import('src/app/components/risk-prediction-tool/risk-prediction-tool').then(m=>m.RiskPredictionTool)
+  },
+  { path:'cadastre-center',
+    loadComponent: () => import('src/app/components/cadastre-center/cadastre-center').then(m=>m.CadastreCenter)
+  },
   { path: '', redirectTo: '/landing', pathMatch: 'full' },
-];
+]
+
+

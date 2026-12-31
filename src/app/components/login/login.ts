@@ -6,7 +6,7 @@ import {
   Validators, 
   AbstractControl, } from '@angular/forms';
 import { jwtDecode } from 'jwt-decode';
-import { IUser } from 'src/app/shared/interfaces/user';
+import { IUser } from 'src/app/shared/interfaces/user.interface';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { UserService } from 'src/app/shared/services/user.service';
 

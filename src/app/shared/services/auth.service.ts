@@ -35,6 +35,7 @@ export class AuthService {
   }
   
   loginGoogle(token: string) {
+    console.log("google login token:", token);
     return this.http.post<{token:string}>(`${API_AUTH_URL}/google`,{token});
   }
 
